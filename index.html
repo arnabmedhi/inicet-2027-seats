@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0f172a" />
 <title>INI-CET Jan 2027 — R1 Seats</title>
+<script data-goatcounter="https://arnabmedhi.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -1061,6 +1063,75 @@
     }
   }
 
+  var gcQueue = [];
+  var gcFlushTries = 0;
+  var gcFlushTimer = null;
+  function flushGcQueue() {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      while (gcQueue.length) {
+        var item = gcQueue.shift();
+        try { window.goatcounter.count({ path: item[0], title: item[1], event: true }); } catch (e) {}
+      }
+      if (gcFlushTimer) { clearInterval(gcFlushTimer); gcFlushTimer = null; }
+      return;
+    }
+    if (++gcFlushTries >= 12 && gcFlushTimer) { clearInterval(gcFlushTimer); gcFlushTimer = null; }
+  }
+  function gcEvent(p, title) {
+    if (!p) return;
+    p = String(p).slice(0, 180);
+    var t = String(title || p).slice(0, 180);
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      try { window.goatcounter.count({ path: p, title: t, event: true }); } catch (e) {}
+    } else if (gcQueue.length < 40) {
+      gcQueue.push([p, t]);
+      if (!gcFlushTimer && typeof setInterval === 'function') {
+        gcFlushTimer = setInterval(flushGcQueue, 1000);
+      }
+    }
+  }
+
+  var comboTimer = null;
+  var lastCombo = '';
+  var searchTimer = null;
+  var lastDraftTracked = '';
+  function scheduleComboTrack() {
+    if (typeof clearTimeout === 'function' && comboTimer) clearTimeout(comboTimer);
+    var run = function () {
+      var parts = [];
+      if (state.inst) parts.push(state.inst);
+      if (state.branch) parts.push(state.branch);
+      if (state.cat) parts.push(state.cat);
+      if (state.ip) parts.push(state.ip);
+      if (state.chips.length) {
+        var cw = state.chips.map(function (c) { return norm(c); }).sort().join('+');
+        parts.push('chips=' + cw);
+      }
+      if (state.clMode) parts.push('CL');
+      if (!parts.length) { lastCombo = ''; return; }
+      var key = parts.join(' | ');
+      if (key === lastCombo) return;
+      lastCombo = key;
+      gcEvent('combo/' + key, 'Combo: ' + key);
+    };
+    if (typeof setTimeout === 'function') comboTimer = setTimeout(run, 750);
+    else run();
+  }
+  function scheduleDraftSearchTrack(val) {
+    if (typeof clearTimeout === 'function' && searchTimer) clearTimeout(searchTimer);
+    var q = norm(val);
+    if (q.length < 2 || q === lastDraftTracked) return;
+    if (typeof setTimeout === 'function') {
+      searchTimer = setTimeout(function () {
+        var cur = norm(state.draft);
+        if (cur.length >= 2 && cur !== lastDraftTracked) {
+          lastDraftTracked = cur;
+          gcEvent('search/' + cur, 'Search: ' + cur);
+        }
+      }, 1200);
+    }
+  }
+
   function addDraftChip() {
     var raw = smartInput.value.trim();
     if (!raw) return;
@@ -1077,14 +1148,28 @@
     smartInput.value = '';
     state.draft = '';
     render();
+    lastDraftTracked = q;
+    gcEvent('search/' + q, 'Search: ' + q);
+    scheduleComboTrack();
   }
 
-  fInst.addEventListener('change', function () { state.inst = fInst.value; render(); });
-  fBranch.addEventListener('change', function () { state.branch = fBranch.value; render(); });
+  fInst.addEventListener('change', function () {
+    state.inst = fInst.value;
+    render();
+    if (state.inst) gcEvent('inst/' + state.inst, 'Institute: ' + state.inst);
+    scheduleComboTrack();
+  });
+  fBranch.addEventListener('change', function () {
+    state.branch = fBranch.value;
+    render();
+    if (state.branch) gcEvent('branch/' + state.branch, 'Branch: ' + state.branch);
+    scheduleComboTrack();
+  });
 
   smartInput.addEventListener('input', function () {
     state.draft = smartInput.value;
     render();
+    scheduleDraftSearchTrack(state.draft);
   });
 
   smartInput.addEventListener('keydown', function (e) {
@@ -1110,6 +1195,7 @@
     if (!isNaN(idx)) {
       state.chips.splice(idx, 1);
       render();
+      scheduleComboTrack();
     }
   });
 
@@ -1122,6 +1208,9 @@
       btn.classList.add('active');
       state[key] = btn.getAttribute('data-val');
       render();
+      if (key === 'cat' && state.cat) gcEvent('cat/' + state.cat, 'Category: ' + state.cat);
+      if (key === 'ip' && state.ip) gcEvent('quota/' + state.ip, 'Quota: ' + state.ip);
+      scheduleComboTrack();
     });
   }
   bindSeg(fCat, 'cat');
@@ -1130,6 +1219,8 @@
   clBtn.addEventListener('click', function () {
     state.clMode = !state.clMode;
     render();
+    if (state.clMode) gcEvent('action/CL-ON', 'Closing Ranks (CL) Opened');
+    scheduleComboTrack();
   });
 
   resetBtn.addEventListener('click', function () {
@@ -1140,12 +1231,14 @@
     state.chips = [];
     state.draft = '';
     state.clMode = false;
+    lastCombo = '';
     fInst.value = '';
     fBranch.value = '';
     smartInput.value = '';
     fCat.querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('active', i === 0); });
     fIp.querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('active', i === 0); });
     render();
+    gcEvent('action/Reset', 'Reset Filters');
   });
 
   render();
