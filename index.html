@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0f172a" />
-<title>INI-CET Jan 2027 — 1st Round Seat Allocation</title>
+<title>INI-CET Jan 2027 — R1 Seats</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -24,97 +24,95 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.35;
-    padding: 0 0 28px;
+    line-height: 1.25;
+    padding: 0 0 12px;
   }
   .wrap {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 12px 10px 0;
+    padding: 6px 6px 0;
   }
-  .hero {
+  .topbar {
     background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
     color: #fff;
-    border-radius: 14px;
-    padding: 16px 16px 14px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    border-radius: 10px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
-  .hero h1 {
+  .topbar h1 {
     margin: 0;
-    font-size: 1.18rem;
+    font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
-  .hero p {
-    margin: 5px 0 0;
-    font-size: 0.78rem;
+  .topbar span {
+    font-size: 0.69rem;
     color: #cbd5e1;
+    white-space: nowrap;
   }
   .filters {
-    margin-top: 10px;
+    margin-top: 6px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
+    border-radius: 10px;
+    padding: 8px 9px;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
-  @media (min-width: 720px) {
-    .wrap { padding: 18px 18px 0; }
-    .hero { padding: 20px 24px 18px; }
-    .hero h1 { font-size: 1.45rem; }
-    .hero p { font-size: 0.86rem; }
-    .filters {
-      grid-template-columns: 1fr 1fr;
-      padding: 14px 16px;
-      gap: 12px 16px;
-    }
-  }
+  .fg.full { grid-column: 1 / -1; }
   .fg label {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.63rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     color: var(--muted);
-    margin-bottom: 5px;
+    margin-bottom: 3px;
+  }
+  .fg label .sub {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #64748b;
   }
   select {
     width: 100%;
     appearance: none;
     -webkit-appearance: none;
-    background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23475569' d='M1 1l5 5 5-5' stroke='%23475569' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23475569' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center;
     border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 10px 34px 10px 12px;
-    font-size: 0.92rem;
+    border-radius: 8px;
+    padding: 7px 24px 7px 8px;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--text);
     outline: none;
+    text-overflow: ellipsis;
   }
   select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
   }
   .seg {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
   }
   .seg button {
-    flex: 1 1 auto;
-    min-width: 44px;
+    flex: 1 1 0;
     border: 1px solid var(--border-strong);
     background: #f8fafc;
     color: #334155;
-    border-radius: 9px;
-    padding: 8px 10px;
-    font-size: 0.84rem;
+    border-radius: 7px;
+    padding: 6px 4px;
+    font-size: 0.74rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.12s ease;
     white-space: nowrap;
   }
   .seg button:active { transform: scale(0.97); }
@@ -129,13 +127,13 @@
     color: #fff;
   }
   .meta-bar {
-    margin-top: 10px;
+    margin-top: 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 0 2px;
-    font-size: 0.82rem;
+    gap: 8px;
+    padding: 0 3px;
+    font-size: 0.74rem;
     color: #475569;
   }
   .meta-bar strong { color: var(--text); }
@@ -144,90 +142,99 @@
     background: #fff;
     color: #1e40af;
     font-weight: 600;
-    font-size: 0.78rem;
-    border-radius: 8px;
-    padding: 6px 11px;
+    font-size: 0.7rem;
+    border-radius: 6px;
+    padding: 3px 9px;
     cursor: pointer;
     white-space: nowrap;
   }
   .table-card {
-    margin-top: 8px;
+    margin-top: 5px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-  }
-  .table-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    max-height: calc(100vh - 220px);
-    min-height: 260px;
-    overflow-y: auto;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 680px;
-    font-size: 0.84rem;
+    table-layout: fixed;
+    font-size: 10.5px;
   }
+  col.c-rank   { width: 12%; }
+  col.c-inst   { width: 25%; }
+  col.c-branch { width: 23%; }
+  col.c-cat    { width: 10.5%; }
+  col.c-ip     { width: 11.5%; }
+  col.c-roster { width: 18%; }
+
   thead th {
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 5;
     background: #e2e8f0;
     color: #0f172a;
     font-weight: 700;
-    font-size: 0.76rem;
+    font-size: 9px;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    padding: 10px 9px;
-    border-bottom: 2px solid #94a3b8;
+    letter-spacing: 0.02em;
+    padding: 7px 3px;
+    border-bottom: 1.5px solid #94a3b8;
     text-align: left;
-    white-space: nowrap;
+    line-height: 1.15;
   }
-  thead th.num, tbody td.num { text-align: right; }
+  thead th:first-child { border-top-left-radius: 9px; padding-right: 4px; }
+  thead th:last-child  { border-top-right-radius: 9px; }
+  thead th.num, tbody td.num { text-align: right; padding-right: 5px; }
   thead th.ctr, tbody td.ctr { text-align: center; }
+
   tbody tr:nth-child(even) { background: #f8fafc; }
-  tbody tr:hover { background: #eff6ff; }
   tbody td {
-    padding: 8px 9px;
+    padding: 6px 3px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
   }
+  tbody tr:last-child td { border-bottom: none; }
   td.rank {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    font-size: 10.5px;
     white-space: nowrap;
   }
   td.inst {
     font-weight: 600;
     color: #1e293b;
-    white-space: nowrap;
+    font-size: 9.8px;
+    line-height: 1.18;
   }
   td.branch {
     color: #0f172a;
+    font-size: 10px;
+    line-height: 1.18;
   }
   .badge {
     display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 0.74rem;
+    padding: 1.5px 4.5px;
+    border-radius: 5px;
+    font-size: 9px;
     font-weight: 700;
+    line-height: 1.25;
     white-space: nowrap;
   }
   .cat-UR  { background: #e2e8f0; color: #0f172a; }
-  .cat-OBC { background: #dbeafe; color: #1e40AF; }
+  .cat-OBC { background: #dbeafe; color: #1e40af; }
   .cat-EWS { background: #fef3c7; color: #92400e; }
   .cat-SC  { background: #dcfce7; color: #166534; }
   .cat-ST  { background: #fce7f3; color: #9d174d; }
   .ip-yes  { background: #e0e7ff; color: #3730a3; }
-  .ip-no   { color: #64748b; font-size: 0.78rem; font-weight: 500; white-space: nowrap; }
+  .ip-no   { color: #64748b; font-size: 9px; font-weight: 500; white-space: nowrap; }
   .roster  {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.78rem;
+    font-size: 8.8px;
     color: #334155;
-    white-space: nowrap;
+    line-height: 1.15;
   }
   .roster.pwbd {
     color: #b45309;
@@ -235,48 +242,66 @@
   }
   .empty {
     text-align: center;
-    padding: 36px 16px;
+    padding: 28px 12px;
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.86rem;
   }
-  .foot {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 0.74rem;
-    color: var(--muted);
-    padding: 0 8px;
-  }
-  .note {
-    font-size: 0.72rem;
-    color: #64748b;
-    margin-top: 4px;
+
+  @media (min-width: 720px) {
+    .wrap { padding: 14px 18px 0; }
+    .topbar { padding: 10px 18px; border-radius: 12px; }
+    .topbar h1 { font-size: 1.1rem; }
+    .topbar span { font-size: 0.8rem; }
+    .filters { padding: 12px 14px; gap: 10px 14px; border-radius: 12px; }
+    .fg label { font-size: 0.7rem; }
+    select { font-size: 0.88rem; padding: 8px 30px 8px 10px; }
+    .seg button { font-size: 0.82rem; padding: 7px 10px; }
+    .meta-bar { font-size: 0.82rem; margin-top: 8px; }
+    .reset-btn { font-size: 0.78rem; padding: 5px 11px; }
+    table { font-size: 13.5px; }
+    col.c-rank   { width: 8.5%; }
+    col.c-inst   { width: 22%; }
+    col.c-branch { width: 31%; }
+    col.c-cat    { width: 11%; }
+    col.c-ip     { width: 12%; }
+    col.c-roster { width: 15.5%; }
+    thead th { font-size: 11px; padding: 10px 10px; }
+    tbody td { padding: 8px 10px; }
+    tbody tr:hover { background: #eff6ff; }
+    td.rank { font-size: 13px; }
+    td.inst { font-size: 13px; }
+    td.branch { font-size: 13px; }
+    .badge { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; }
+    .ip-no { font-size: 12px; }
+    .roster { font-size: 12px; }
+    thead th.num, tbody td.num { padding-right: 14px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
-    <h1>INI-CET Jan 2027 — 1st Round Seat Allocation</h1>
-    <p>MD / MS / M.Ch (6-Yr) / DM (6-Yr) &nbsp;·&nbsp; Notification No. 335/2026 (19.12.2026) &nbsp;·&nbsp; 1,616 Allotted Seats</p>
+  <div class="topbar">
+    <h1>INI-CET Jan 2027 · R1 Seats</h1>
+    <span>1,616 seats · No Roll No.</span>
   </div>
 
   <div class="filters">
     <div class="fg">
-      <label for="fInst">1. Institute</label>
+      <label for="fInst">Institute</label>
       <select id="fInst">
-        <option value="">All Institutes (23)</option>
+        <option value="">All</option>
       </select>
     </div>
 
     <div class="fg">
-      <label for="fBranch">2. Branch</label>
+      <label for="fBranch">Branch</label>
       <select id="fBranch">
-        <option value="">All Branches (42)</option>
+        <option value="">All</option>
       </select>
     </div>
 
-    <div class="fg">
-      <label>3. Seat Category <span style="font-weight:500;text-transform:none">(includes PWBD; IP/INST under UR)</span></label>
+    <div class="fg full">
+      <label>Seat Category</label>
       <div class="seg" id="fCat">
         <button type="button" data-val="" class="active">All</button>
         <button type="button" data-val="UR">UR</button>
@@ -287,8 +312,8 @@
       </div>
     </div>
 
-    <div class="fg">
-      <label>4. IP / Non-IP <span style="font-weight:500;text-transform:none">(IP includes JIPMER INST)</span></label>
+    <div class="fg full">
+      <label>IP / Non-IP <span class="sub">(IP includes JIPMER INST)</span></label>
       <div class="seg ip" id="fIp">
         <button type="button" data-val="" class="active">All (IP + Non-IP)</button>
         <button type="button" data-val="Only IP">Only IP</button>
@@ -298,30 +323,32 @@
   </div>
 
   <div class="meta-bar">
-    <div id="countText">Showing <strong>1,616</strong> of 1,616 seats</div>
-    <button type="button" class="reset-btn" id="resetBtn">Reset Filters</button>
+    <div id="countText"><strong>1,616</strong> seats</div>
+    <button type="button" class="reset-btn" id="resetBtn">Reset</button>
   </div>
 
   <div class="table-card">
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th class="num">Rank</th>
-            <th>Institute</th>
-            <th>Branch</th>
-            <th class="ctr">Seat Category</th>
-            <th class="ctr">IP / Non-IP</th>
-            <th class="ctr">Roster Point</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="foot">
-    Source: AIIMS Examination Section (aiimsexams.ac.in), Notification No. 335/2026 dated 19.12.2026. MDS, Foreign/Sponsored &amp; FCNA/NSA rows excluded. No Roll Numbers included.
+    <table>
+      <colgroup>
+        <col class="c-rank" />
+        <col class="c-inst" />
+        <col class="c-branch" />
+        <col class="c-cat" />
+        <col class="c-ip" />
+        <col class="c-roster" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="num">Rank</th>
+          <th>Institute</th>
+          <th>Branch</th>
+          <th class="ctr">Cat</th>
+          <th class="ctr">Quota</th>
+          <th class="ctr">Roster</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
   </div>
 </div>
 
@@ -362,6 +389,7 @@
   function render() {
     var parts = [];
     var n = 0;
+    var first = null, last = null;
     for (var i = 0; i < DATA.length; i++) {
       var r = DATA[i];
       if (state.inst && r[1] !== state.inst) continue;
@@ -369,10 +397,12 @@
       if (state.cat && r[3] !== state.cat) continue;
       if (state.ip && r[4] !== state.ip) continue;
       n++;
+      if (first === null) first = r[0];
+      last = r[0];
       var isPwbd = /PWBD|OPH/i.test(r[5]);
       var ipCell = r[4] === 'Only IP'
-        ? '<span class="badge ip-yes">Only IP</span>'
-        : '<span class="ip-no">Only Non-IP</span>';
+        ? '<span class="badge ip-yes">IP</span>'
+        : '<span class="ip-no">Non-IP</span>';
       parts.push(
         '<tr>' +
           '<td class="num rank">' + r[0].toLocaleString('en-IN') + '</td>' +
@@ -385,26 +415,13 @@
       );
     }
     if (n === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="empty">No seats match the selected filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="empty">No seats match these filters.</td></tr>';
+      countText.innerHTML = '<strong>0</strong> seats';
     } else {
       tbody.innerHTML = parts.join('');
+      countText.innerHTML = '<strong>' + n.toLocaleString('en-IN') + '</strong> of ' + DATA.length.toLocaleString('en-IN') +
+        ' seats &nbsp;·&nbsp; Rank ' + first.toLocaleString('en-IN') + '–' + last.toLocaleString('en-IN');
     }
-    var rangeNote = '';
-    if (n > 0 && n < DATA.length) {
-      // quick first & last rank note
-      var first = null, last = null;
-      for (var j = 0; j < DATA.length; j++) {
-        var row = DATA[j];
-        if (state.inst && row[1] !== state.inst) continue;
-        if (state.branch && row[2] !== state.branch) continue;
-        if (state.cat && row[3] !== state.cat) continue;
-        if (state.ip && row[4] !== state.ip) continue;
-        if (first === null) first = row[0];
-        last = row[0];
-      }
-      rangeNote = ' &nbsp;·&nbsp; Ranks ' + first.toLocaleString('en-IN') + '–' + last.toLocaleString('en-IN');
-    }
-    countText.innerHTML = 'Showing <strong>' + n.toLocaleString('en-IN') + '</strong> of ' + DATA.length.toLocaleString('en-IN') + ' seats' + rangeNote;
   }
 
   fInst.addEventListener('change', function () { state.inst = fInst.value; render(); });
